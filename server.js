@@ -85,6 +85,7 @@ app.use((err, req, res, next) => {
     // Prepare data for the template
     const context = {
         title: status === 404 ? 'Page Not Found' : 'Server Error',
+        NODE_ENV, // Passed here too in case the error happened before the NODE_ENV middleware ran
         error: err.message,
         stack: err.stack
     };

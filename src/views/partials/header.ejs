@@ -19,7 +19,8 @@
         </nav>
     </header>
 
-    <% const messages = flash(); %>
+    <%# flash() is missing if the session failed to start (for example, on an error page), so fall back to no messages %>
+    <% const messages = typeof flash === 'function' ? flash() : {}; %>
     <% Object.keys(messages).forEach(type => { %>
         <% if (messages[type].length > 0) { %>
             <div class="alert <%= type %>">
