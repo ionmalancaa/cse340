@@ -227,6 +227,177 @@ main a.tag:hover {
     color: var(--white);
 }
 
+/* ---------- Forms ---------- */
+main form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 600px;
+    padding: 1.5rem;
+    background-color: var(--charcoal);
+    border-left: 6px solid var(--lime);
+    border-radius: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    color: var(--lime);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--white);
+    background-color: var(--black);
+    border: 2px solid var(--graphite);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    border-color: var(--lime-dark);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgba(184, 245, 0, 0.25);
+}
+
+main form button {
+    justify-self: start;
+    padding: 0.75rem 1.75rem;
+    font: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    background-color: var(--lime);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+main form button:hover {
+    background-color: var(--white);
+}
+
+main form button:active {
+    transform: translateY(1px);
+}
+
+main form button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
+
+/* Make the native date picker icon visible on the dark background */
+.form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Checkbox lists (for example, assigning categories) */
+.checkbox-group {
+    margin: 0;
+    padding: 0;
+    border: none;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.checkbox-group legend {
+    margin-bottom: 0.6rem;
+    color: var(--lime);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkbox-option input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--lime);
+    cursor: pointer;
+}
+
+/* ---------- Flash messages ---------- */
+.alert {
+    width: min(100% - 2rem, 900px);
+    margin: 1.5rem auto -0.5rem;
+    padding: 15px;
+    border: 1px solid transparent;
+    border-left-width: 6px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.alert p {
+    margin: 0;
+}
+
+.alert p + p {
+    margin-top: 0.4rem;
+}
+
+.alert.success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    border-left-color: #28a745;
+}
+
+.alert.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    border-left-color: #dc3545;
+}
+
+.alert.warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    border-left-color: #ffc107;
+}
+
+.alert.info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    border-left-color: #17a2b8;
+}
+
 /* ---------- Footer ---------- */
 footer {
     background-color: var(--black);

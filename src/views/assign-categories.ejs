@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<main>
+    <h1><%= title %></h1>
+
+    <h2><%= projectDetails.title %></h2>
+
+    <form action="/assign-categories/<%= projectDetails.project_id %>" method="POST">
+        <fieldset class="checkbox-group">
+            <legend>Categories</legend>
+
+            <% categories.forEach(category => { %>
+                <% const isAssigned = assignedCategories.some(assigned => assigned.category_id === category.category_id); %>
+                <label class="checkbox-option">
+                    <input
+                        type="checkbox"
+                        name="categoryIds"
+                        value="<%= category.category_id %>"
+                        <%= isAssigned ? 'checked' : '' %>
+                    />
+                    <%= category.name %>
+                </label>
+            <% }); %>
+        </fieldset>
+
+        <button type="submit">Update Categories</button>
+    </form>
+
+    <p><a href="/project/<%= projectDetails.project_id %>">&larr; Back to project</a></p>
+</main>
+<%- include('partials/footer') %>
