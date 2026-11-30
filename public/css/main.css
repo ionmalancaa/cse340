@@ -424,6 +424,59 @@ nav a:focus-visible {
     }
 }
 
+/* ---------- Data tables (users list) ---------- */
+.table-wrapper {
+    overflow-x: auto;
+    border: 2px solid var(--lime);
+    border-radius: 8px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.05rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: var(--lime);
+    color: var(--black);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.9rem;
+}
+
+.data-table tbody tr {
+    background-color: var(--charcoal);
+    border-top: 1px solid var(--graphite);
+}
+
+.data-table td {
+    overflow-wrap: anywhere;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    border: 2px solid var(--lime);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.role-badge.admin {
+    background-color: var(--lime);
+    color: var(--black);
+}
+
 /* ---------- Responsive: tablets and larger ---------- */
 @media (min-width: 700px) {
     main ul {
@@ -441,5 +494,10 @@ nav a:focus-visible {
     .org-card img {
         width: 72px;
         height: 72px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 0.6rem 0.5rem;
     }
 }

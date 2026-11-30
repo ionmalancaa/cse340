@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<main>
+    <h1><%= title %></h1>
+
+    <p>There <%= users.length === 1 ? 'is' : 'are' %> <%= users.length %> registered <%= users.length === 1 ? 'user' : 'users' %>.</p>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email (Username)</th>
+                    <th scope="col">Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(registeredUser => { %>
+                    <tr>
+                        <td><%= registeredUser.name %></td>
+                        <td><%= registeredUser.email %></td>
+                        <td><span class="role-badge <%= registeredUser.role_name %>"><%= registeredUser.role_name %></span></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+
+    <p><a href="/dashboard">&larr; Back to dashboard</a></p>
+</main>
+<%- include('partials/footer') %>
